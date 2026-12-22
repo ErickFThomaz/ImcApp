@@ -1,44 +1,38 @@
-<div align="center">
+# ImcApp
 
-# ⚖️ IMC App
+**Calculadora de IMC com histórico da sessão.** Projeto final da disciplina de desenvolvimento mobile da Universidade Guarulhos (UNG).
 
-App mobile que calcula o IMC e guarda o histórico dos cálculos. Projeto final da disciplina de desenvolvimento mobile na **UNG** (Universidade Guarulhos).
+React Native · TypeScript · Expo SDK 48 · React Navigation
 
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Expo](https://img.shields.io/badge/Expo_48-000020?style=for-the-badge&logo=expo&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![NativeWind](https://img.shields.io/badge/NativeWind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+## Usar o aplicativo
 
-</div>
+1. Na tela de cálculo, informe a altura em **centímetros** e o peso em **quilogramas**.
+2. Calcule para ver o índice e a faixa exibida pelo aplicativo.
+3. Abra **Histórico** para rever os cálculos e suas datas. Faça uma nova medição para comparar as entradas.
 
-## ✨ O que ele faz
+Por exemplo, ao informar `175` e `70`, a função converte a altura para 1,75 m e calcula `70 / (1,75 × 1,75)`, aproximadamente **22,86**.
 
-- 🧮 Calcula o IMC a partir do peso e da altura e mostra a faixa
-- 📜 Guarda o histórico dos cálculos
+O histórico fica na memória do aplicativo. Ao reiniciar a sessão, a lista começa vazia. O projeto tem finalidade acadêmica.
 
-## 🚀 Rodando
+## Executar no celular ou emulador
 
-Roda só no celular (Android ou iPhone). A versão web está desativada.
+O projeto está arquivado e usa Expo SDK 48. Use um ambiente compatível com essa versão, em Android ou iOS. O alvo web não faz parte da entrega.
 
-```bash
-npm install
+```sh
+npm ci
 npx expo start
 ```
 
-Leia o QR code com o app **Expo Go** no celular.
+Com um emulador configurado, escolha o destino no terminal do Expo. Em um aparelho físico, use um cliente compatível com o SDK do projeto.
 
-## 🗂️ Estrutura
+## Caminho dos dados
 
-```
-src/
-├── Main.tsx        # tela de cálculo
-├── History.tsx     # histórico
-├── Calculate.ts    # fórmula e faixas
-└── Context.tsx     # estado compartilhado
-```
+| Arquivo | Função |
+| --- | --- |
+| [App.tsx](App.tsx) | Configura a navegação entre as telas |
+| [Main.tsx](src/Main.tsx) | Coleta os valores e apresenta o resultado |
+| [Calculate.ts](src/Calculate.ts) | Converte a altura, calcula o índice e define a faixa |
+| [Context.tsx](src/Context.tsx) | Compartilha a lista de resultados em memória |
+| [History.tsx](src/History.tsx) | Exibe as medições com datas em português |
 
----
-
-<div align="center">
-Feito por <a href="https://github.com/ErickFThomaz">Erick Ferreira Thomaz</a>
-</div>
+Projeto de [Erick Thomaz](https://github.com/ErickFThomaz).
